@@ -1,0 +1,6 @@
+{
+  "name": "RxLogix — Unified Safety Platform",
+  "description": "Enterprise pharmacovigilance and unified drug safety platform powered by PVOne.AI, connecting intake, reporting, signal management, and PV DataHub across 14 modules.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

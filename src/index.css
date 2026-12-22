@@ -1,0 +1,181 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Plus Jakarta Sans", "Noto Sans JP", system-ui, sans-serif;
+  --font-sans: "DM Sans", "Noto Sans JP", system-ui, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, monospace;
+
+  --color-rx-navy: #002250;
+  --color-rx-navy-dark: #001533;
+  --color-rx-ink: #002250;
+  --color-rx-slate: #3C506B;
+  --color-rx-muted: #5B6E87;
+  --color-rx-surface: #F4F7FB;
+  --color-rx-surface-alt: #EAF0F7;
+  --color-rx-line: #D8E1EC;
+  --color-rx-orange: #FA7C19;
+  --color-rx-orange-hover: #E06608;
+  --color-rx-orange-text: #C45100;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    font-family: var(--font-sans);
+    background-color: #ffffff;
+    color: var(--color-rx-ink);
+  }
+
+  h1, h2, h3, h4 {
+    font-family: var(--font-display);
+    text-wrap: balance;
+  }
+
+  button, a {
+    cursor: pointer;
+  }
+
+  button:focus-visible,
+  a:focus-visible,
+  input:focus-visible,
+  select:focus-visible,
+  textarea:focus-visible {
+    outline: 2px solid var(--color-rx-orange);
+    outline-offset: 2px;
+  }
+}
+
+/* Slider Ken Burns subtle motion */
+@keyframes kenBurns {
+  0% {
+    transform: scale(1) translate3d(0, 0, 0);
+  }
+  100% {
+    transform: scale(1.055) translate3d(-0.8%, -0.4%, 0);
+  }
+}
+
+.animate-ken-burns {
+  animation: kenBurns 8.5s cubic-bezier(0.25, 0.46, 0.45, 0.94) forwards;
+}
+
+@keyframes progressFill {
+  0% {
+    transform: scaleX(0);
+  }
+  100% {
+    transform: scaleX(1);
+  }
+}
+
+.animate-progress-fill {
+  transform-origin: left center;
+  animation: progressFill linear forwards;
+}
+
+@keyframes fadeSlideUp {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 14px, 0);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+.animate-fade-slide-up {
+  animation: fadeSlideUp 0.45s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@keyframes drawerIn {
+  0% {
+    opacity: 0;
+    transform: translate3d(28px, 0, 0);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+.animate-drawer-in {
+  animation: drawerIn 0.28s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@keyframes modalIn {
+  0% {
+    opacity: 0;
+    transform: scale(0.97) translate3d(0, 8px, 0);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1) translate3d(0, 0, 0);
+  }
+}
+
+.animate-modal-in {
+  animation: modalIn 0.22s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+/* Custom precision range input */
+input[type="range"].rx-slider {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 100%;
+  height: 3px;
+  border-radius: 9999px;
+  background: #D8E1EC;
+  outline: none;
+}
+
+input[type="range"].rx-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 18px;
+  height: 18px;
+  border-radius: 9999px;
+  background: #FA7C19;
+  border: 3px solid #ffffff;
+  box-shadow: 0 1px 4px rgba(0, 34, 80, 0.3);
+  cursor: pointer;
+  transition: transform 0.15s ease, background-color 0.15s ease;
+}
+
+input[type="range"].rx-slider::-webkit-slider-thumb:hover {
+  transform: scale(1.1);
+  background: #E06608;
+}
+
+input[type="range"].rx-slider::-moz-range-thumb {
+  width: 18px;
+  height: 18px;
+  border-radius: 9999px;
+  background: #FA7C19;
+  border: 3px solid #ffffff;
+  box-shadow: 0 1px 4px rgba(0, 34, 80, 0.3);
+  cursor: pointer;
+}
+
+/* Subtle architectural grid background */
+.rx-grid-dark {
+  background-image:
+    linear-gradient(to right, rgba(255, 255, 255, 0.04) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.04) 1px, transparent 1px);
+  background-size: 56px 56px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .animate-ken-burns,
+  .animate-progress-fill,
+  .animate-fade-slide-up,
+  .animate-drawer-in,
+  .animate-modal-in {
+    animation: none !important;
+    transform: none !important;
+    opacity: 1 !important;
+  }
+}
