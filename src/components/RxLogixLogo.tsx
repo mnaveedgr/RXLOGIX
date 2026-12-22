@@ -4,7 +4,7 @@ interface RxLogixLogoProps {
   variant?: 'default' | 'plate';
 }
 
-const LOGO_SRC = '/assets/aistudio/RxLogix_Unified_Safety_Platform_Logo_65610baf.png';
+const LOGO_SRC = `${import.meta.env.BASE_URL}assets/aistudio/RxLogix_Unified_Safety_Platform_Logo_65610baf.png`;
 
 /**
  * Displays the official RxLogix Unified Safety Platform logo tightly framed

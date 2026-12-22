@@ -1,3 +1,10 @@
+import heroUnifiedImg from '../assets/images/rxlogix_hero_unified_platform_1797940805489.jpg';
+import heroAiImg from '../assets/images/rxlogix_hero_pvone_ai_1797940805080.jpg';
+import heroGlobalImg from '../assets/images/rxlogix_hero_global_regulatory_1797940805417.jpg';
+import heroVelocityImg from '../assets/images/rxlogix_hero_safety_velocity_1797940805348.jpg';
+import platformDatahubImg from '../assets/images/rxlogix_platform_datahub_1797940805750.jpg';
+import videoBriefingImg from '../assets/images/rxlogix_video_walkthrough_1797940806939.jpg';
+
 export type Language = 'en' | 'ja';
 
 export type ModuleCategory = 'all' | 'core' | 'data' | 'operations' | 'regulatory';
@@ -84,12 +91,12 @@ export interface PlatformLayer {
 }
 
 export const IMAGES = {
-  heroUnified: '/src/assets/images/rxlogix_hero_unified_platform_1797940805489.jpg',
-  heroAi: '/src/assets/images/rxlogix_hero_pvone_ai_1797940805080.jpg',
-  heroGlobal: '/src/assets/images/rxlogix_hero_global_regulatory_1797940805417.jpg',
-  heroVelocity: '/src/assets/images/rxlogix_hero_safety_velocity_1797940805348.jpg',
-  platformDatahub: '/src/assets/images/rxlogix_platform_datahub_1797940805750.jpg',
-  videoBriefing: '/src/assets/images/rxlogix_video_walkthrough_1797940806939.jpg',
+  heroUnified: heroUnifiedImg,
+  heroAi: heroAiImg,
+  heroGlobal: heroGlobalImg,
+  heroVelocity: heroVelocityImg,
+  platformDatahub: platformDatahubImg,
+  videoBriefing: videoBriefingImg,
 };
 
 export const HERO_SLIDES: HeroSlide[] = [
